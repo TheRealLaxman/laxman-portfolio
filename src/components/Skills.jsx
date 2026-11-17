@@ -1,91 +1,160 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { gsap } from '../lib/gsap';
+import { useReducedMotion } from '../lib/useReducedMotion';
 import { skills } from '../data/portfolioData';
+import { SectionHeading } from './ui/SectionHeading';
+import { SplitReveal } from './motion/SplitReveal';
 
 const categories = ['All', 'Frontend', 'Backend', 'Database', 'Tools'];
 
-const categoryColors = {
-  Frontend: 'text-blue-400 border-blue-400/20 bg-blue-400/5',
-  Backend: 'text-purple-400 border-purple-400/20 bg-purple-400/5',
-  Database: 'text-orange-400 border-orange-400/20 bg-orange-400/5',
-  Tools: 'text-emerald-400 border-emerald-400/20 bg-emerald-400/5',
-};
-
-const barColors = {
-  Frontend: 'from-blue-500 to-blue-400',
-  Backend: 'from-purple-500 to-purple-400',
-  Database: 'from-orange-500 to-orange-400',
-  Tools: 'from-emerald-500 to-emerald-400',
+const categoryTone = {
+  Frontend: 'text-accent',
+  Backend: 'text-accentSoft',
+  Database: 'text-[#ffb26e]',
+  Tools: 'text-acid/80',
 };
 
 export function Skills() {
   const [active, setActive] = useState('All');
+  const listRef = useRef(null);
+  const reduced = useReducedMotion();
 
-  const filtered = active === 'All' ? skills : skills.filter((s) => s.category === active);
+  const filtered =
+    active === 'All' ? skills : skills.filter((skill) => skill.category === active);
+
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list || reduced) return undefined;
+
+    const ctx = gsap.context(() => {
+      const rows = list.querySelectorAll('.skill-row');
+      const bars = list.querySelectorAll('.skill-bar');
+
+      gsap.set(bars, { transformOrigin: 'left center', scaleX: 0 });
+
+      gsap.fromTo(
+        rows,
+        { autoAlpha: 0, y: 18 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.65,
+          stagger: 0.045,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: list,
+            start: 'top 88%',
+            once: true,
+          },
+        }
+      );
+
+      gsap.to(bars, {
+        scaleX: 1,
+        duration: 1.1,
+        stagger: 0.055,
+        ease: 'expo.out',
+        scrollTrigger: {
+          trigger: list,
+          start: 'top 88%',
+          once: true,
+        },
+      });
+    }, list);
+
+    return () => ctx.revert();
+  }, [active, reduced]);
 
   return (
-    <section id="skills" className="px-6 py-28 bg-white/[0.01] relative">
-      <div className="absolute left-0 top-1/2 -translate-y-1/2 w-64 h-64 bg-purple-600/5 rounded-full blur-3xl pointer-events-none" />
+    <section
+      id="skills"
+      className="relative border-t border-white/10 py-24 sm:py-32 lg:py-40"
+    >
+      <div className="shell">
+        <SectionHeading index="02" label="Skills" meta="Toolkit" />
 
-      <div className="mx-auto max-w-6xl relative">
-        <p className="mb-4 text-xs font-mono uppercase tracking-[0.3em] text-blue-400">
-          02 / Skills
-        </p>
+        <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <SplitReveal
+              lines={[
+                'Tools I use',
+                <span key="accent" className="text-white/40">
+                  to ship.
+                </span>,
+              ]}
+              className="font-display text-[clamp(2.4rem,5.2vw,4.4rem)] font-medium leading-[0.95] tracking-[-0.04em] text-paper"
+            />
 
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12">
-          <h2 className="text-4xl sm:text-5xl font-bold text-white leading-tight">
-            Technologies
-            <br />
-            <span className="text-gray-500">I work with</span>
-          </h2>
+            <p className="mt-6 max-w-sm text-sm leading-7 text-white/45">
+              A practical stack built through projects — frontend, APIs and the
+              tools that keep the work moving.
+            </p>
 
-          {/* Filter tabs */}
-          <div className="flex flex-wrap gap-2">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActive(cat)}
-                className={`px-4 py-1.5 rounded-full text-xs font-mono tracking-wide border transition-all duration-200 ${
-                  active === cat
-                    ? 'border-blue-400/40 bg-blue-400/10 text-blue-300'
-                    : 'border-white/10 text-gray-500 hover:border-white/20 hover:text-gray-400'
-                }`}
+            <div className="mt-10 flex flex-wrap gap-2">
+              {categories.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setActive(category)}
+                  aria-pressed={active === category}
+                  className={`border px-3.5 py-2 font-mono text-[9px] uppercase tracking-[0.18em] transition-colors duration-300 ${
+                    active === category
+                      ? 'border-accent/60 bg-accent/10 text-accent'
+                      : 'border-white/10 text-white/35 hover:border-white/25 hover:text-white/60'
+                  }`}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-10 flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.2em] text-white/25">
+              <span className="h-1 w-1 rounded-full bg-accent" />
+              {filtered.length} capabilities / {categories.length - 1} categories
+            </div>
+          </div>
+
+          <div ref={listRef}>
+            {filtered.map((skill, index) => (
+              <div
+                key={skill.name}
+                className="skill-row group border-t border-white/10 py-5 last:border-b"
               >
-                {cat}
-              </button>
+                <div className="flex items-start gap-4 sm:gap-6">
+                  <span className="mt-1 w-6 shrink-0 font-mono text-[9px] tabular text-white/20">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h3 className="text-base font-medium text-paper transition-transform duration-500 group-hover:translate-x-1 sm:text-lg">
+                        {skill.name}
+                      </h3>
+                      <span
+                        className={`font-mono text-[9px] uppercase tracking-[0.18em] ${
+                          categoryTone[skill.category] || 'text-white/40'
+                        }`}
+                      >
+                        {skill.category}
+                      </span>
+                    </div>
+
+                    <div className="mt-4 flex items-center gap-4">
+                      <div className="h-px flex-1 bg-white/10">
+                        <div
+                          className="skill-bar h-px bg-gradient-to-r from-accent via-accentSoft to-accent/40"
+                          style={{ width: `${skill.level}%` }}
+                        />
+                      </div>
+                      <span className="w-8 text-right font-mono text-[11px] tabular text-white/30 transition-colors duration-300 group-hover:text-white/60">
+                        {skill.level}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((skill) => (
-            <div
-              key={skill.name}
-              className="rounded-2xl border border-white/6 bg-[#0a0a10] p-5 hover:border-white/12 transition-all duration-300 group"
-            >
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <div className="text-white text-sm font-medium">{skill.name}</div>
-                  <span
-                    className={`text-xs font-mono border rounded-full px-2 py-0.5 mt-1 inline-block ${categoryColors[skill.category]}`}
-                  >
-                    {skill.category}
-                  </span>
-                </div>
-                <div className="text-2xl font-bold font-mono text-white/20 group-hover:text-white/30 transition-colors">
-                  {skill.level}
-                  <span className="text-xs">%</span>
-                </div>
-              </div>
-
-              {/* Progress bar */}
-              <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden">
-                <div
-                  className={`h-full rounded-full bg-gradient-to-r ${barColors[skill.category]} transition-all duration-700`}
-                  style={{ width: `${skill.level}%` }}
-                />
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </section>

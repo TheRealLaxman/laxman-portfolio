@@ -1,120 +1,295 @@
-export function Hero() {
-  return (
-    <section className="relative min-h-screen flex items-center px-6 overflow-hidden">
-      {/* Background orbs */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/8 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-purple-600/6 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-900/5 rounded-full blur-3xl pointer-events-none" />
+import { useLayoutEffect, useRef } from 'react';
+import { gsap } from '../lib/gsap';
+import { useReducedMotion } from '../lib/useReducedMotion';
+import { useScrollTo } from '../lib/scrollContext';
+import { contact, projects } from '../data/portfolioData';
+import { SplitReveal } from './motion/SplitReveal';
+import { Magnetic } from './motion/Magnetic';
+import { Parallax } from './motion/Parallax';
+import { Counter } from './ui/Counter';
 
-      {/* Grid pattern */}
+const stack = [
+  { label: 'Frontend', value: 'React + Tailwind', tone: 'text-accent' },
+  { label: 'Backend', value: 'ASP.NET Core', tone: 'text-accentSoft' },
+  { label: 'Language', value: 'JavaScript + C#', tone: 'text-paper/70' },
+  { label: 'Data', value: 'SQL + EF Core', tone: 'text-paper/70' },
+  { label: 'Tools', value: 'Git + Postman', tone: 'text-acid/80' },
+];
+
+export function Hero({ ready }) {
+  const rootRef = useRef(null);
+  const reduced = useReducedMotion();
+  const scrollTo = useScrollTo();
+
+  useLayoutEffect(() => {
+    if (reduced) return undefined;
+
+    gsap.set('.hero-intro', { autoAlpha: 0, y: 22 });
+    gsap.set('.hero-card', { autoAlpha: 0, y: 36 });
+    gsap.set('.hero-rule', { scaleX: 0 });
+
+    return () => {
+      gsap.set('.hero-intro, .hero-card', { clearProps: 'all' });
+    };
+  }, [reduced]);
+
+  useLayoutEffect(() => {
+    if (!ready || reduced) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.to('.hero-intro', {
+        autoAlpha: 1,
+        y: 0,
+        duration: 1,
+        stagger: 0.08,
+        delay: 0.3,
+        ease: 'power3.out',
+      });
+
+      gsap.to('.hero-card', {
+        autoAlpha: 1,
+        y: 0,
+        duration: 1.2,
+        delay: 0.55,
+        ease: 'expo.out',
+      });
+
+      gsap.to('.hero-rule', {
+        scaleX: 1,
+        duration: 1.2,
+        delay: 0.6,
+        ease: 'expo.out',
+      });
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, [ready, reduced]);
+
+  return (
+    <section
+      id="top"
+      ref={rootRef}
+      className="relative flex min-h-[100svh] flex-col overflow-hidden pt-24 sm:pt-28"
+    >
       <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.055]"
         style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
-                            linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)`,
-          backgroundSize: '60px 60px',
+          backgroundImage:
+            'linear-gradient(rgba(243,241,234,0.7) 1px, transparent 1px), linear-gradient(90deg, rgba(243,241,234,0.7) 1px, transparent 1px)',
+          backgroundSize: '72px 72px',
+          maskImage:
+            'radial-gradient(ellipse at 50% 40%, black 10%, transparent 72%)',
+          WebkitMaskImage:
+            'radial-gradient(ellipse at 50% 40%, black 10%, transparent 72%)',
         }}
       />
 
-      <div className="relative mx-auto max-w-7xl w-full pt-28 pb-16">
-        <div className="grid md:grid-cols-2 gap-16 items-center">
-          {/* Left content */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/3 h-[46rem] w-[46rem] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(110,168,255,0.09), transparent 62%)',
+        }}
+      />
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 top-[18%] hidden lg:block"
+          >
+            <div className="relative flex h-[30rem] w-[30rem] items-center justify-center">
+              <div className="absolute inset-0 rounded-full border border-white/[0.06] animate-spin-slower" />
+              <div className="absolute inset-12 rounded-full border border-dashed border-accent/15 animate-spin-slow" />
+              <div className="absolute inset-24 rounded-full border border-white/[0.05]" />
+              <span className="absolute left-1/2 top-0 -translate-x-1/2 font-mono text-[9px] uppercase tracking-[0.3em] text-white/25">
+                27.7006° N
+              </span>
+              <span className="absolute bottom-1/2 right-0 translate-x-1/3 font-mono text-[9px] uppercase tracking-[0.3em] text-white/25">
+                83.4484° E
+              </span>
+            </div>
+          </div>
+
+      <div className="shell relative flex flex-1 flex-col">
+        <div className="grid flex-1 items-center gap-12 py-10 lg:grid-cols-[1.35fr_0.65fr] lg:gap-12 lg:py-14">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-400/5 px-4 py-1.5 mb-8 animate-fade-up anim-delay-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-400 animate-pulse" />
-              <span className="text-blue-300 text-xs font-mono tracking-widest uppercase">
-                Software Development Intern
+            <div className="hero-intro flex flex-wrap items-center gap-x-5 gap-y-3">
+              <span className="flex items-center gap-2 border border-white/15 px-3.5 py-2 font-mono text-[9px] uppercase tracking-[0.22em] text-white/55">
+                <span className="h-1.5 w-1.5 rounded-full bg-acid animate-pulse-soft" />
+                Open to internships & junior roles
+              </span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/30">
+                Butwal, Nepal
               </span>
             </div>
 
-            <h1 className="text-6xl sm:text-7xl lg:text-8xl font-extrabold leading-[0.95] tracking-tight text-white animate-fade-up anim-delay-2">
-              Laxman
-              <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-blue-500">
-                Neupane
-              </span>
+            <h1 className="mt-7 font-display text-[clamp(3.4rem,12vw,10.5rem)] font-semibold uppercase leading-[0.82] tracking-[-0.055em] text-paper sm:mt-8">
+              <SplitReveal
+                as="span"
+                play={ready}
+                delay={0.15}
+                stagger={0.11}
+                className="block"
+                lines={[
+                  'Laxman',
+                  <span key="last" className="text-outline">
+                    Neupane
+                  </span>,
+                ]}
+              />
             </h1>
 
-            <p className="mt-8 text-base leading-8 text-gray-400 max-w-lg animate-fade-up anim-delay-3">
-              B.Tech Ed IT student focused on{' '}
-              <span className="text-white font-medium">React</span> and{' '}
-              <span className="text-white font-medium">ASP.NET Core</span> —
-              building real things while learning every day.
-            </p>
-
-            <div className="mt-10 flex flex-wrap gap-4 animate-fade-up anim-delay-4">
-              <a
-                href="#projects"
-                className="rounded-2xl bg-blue-500 hover:bg-blue-400 px-6 py-3 font-semibold text-white text-sm transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/25 hover:-translate-y-0.5"
-              >
-                View Projects
-              </a>
-              <a
-                href="https://github.com/TheRealLaxman"
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-2xl border border-white/10 hover:border-white/30 bg-white/3 hover:bg-white/8 px-6 py-3 font-semibold text-white text-sm transition-all duration-300 hover:-translate-y-0.5"
-              >
-                GitHub ↗
-              </a>
+            <div className="hero-intro mt-8 max-w-xl">
+              <div className="hero-rule mb-7 h-px w-full origin-left bg-gradient-to-r from-white/25 to-transparent" />
+              <p className="text-base leading-7 text-white/55 sm:text-lg sm:leading-8">
+                B.Tech Ed IT student building with{' '}
+                <span className="text-paper">React</span> and{' '}
+                <span className="text-paper">ASP.NET Core</span> — turning what
+                I learn into interfaces and APIs that actually work.
+              </p>
+              <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-white/30">
+                Software Development Intern @ SolveeTech Solutions
+              </p>
             </div>
 
-            {/* Stats */}
-            <div className="mt-14 flex gap-10 animate-fade-up anim-delay-5">
+            <div className="hero-intro mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <Magnetic strength={0.22}>
+                <button
+                  type="button"
+                  onClick={() => scrollTo('#projects', -88)}
+                  className="group flex min-h-[48px] w-full items-center justify-center gap-4 bg-accent px-6 py-3.5 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-950 transition-colors duration-300 hover:bg-paper sm:w-auto"
+                >
+                  View selected work
+                  <span className="transition-transform duration-300 group-hover:translate-x-1">
+                    →
+                  </span>
+                </button>
+              </Magnetic>
+
+              <Magnetic strength={0.22}>
+                <a
+                  href={contact.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex min-h-[48px] w-full items-center justify-center gap-3 border border-white/15 px-6 py-3.5 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-white/65 transition-colors duration-300 hover:border-white/40 hover:text-paper sm:w-auto"
+                >
+                  GitHub
+                  <span className="text-white/30 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                    ↗
+                  </span>
+                </a>
+              </Magnetic>
+            </div>
+
+            <div className="hero-intro mt-12 flex flex-wrap gap-x-10 gap-y-6">
               {[
-                { value: '2+', label: 'Projects Built' },
-                { value: '10+', label: 'Technologies' },
-                { value: '∞', label: 'Learning Mode' },
-              ].map(({ value, label }) => (
-                <div key={label}>
-                  <div className="text-2xl font-bold text-white font-mono">{value}</div>
-                  <div className="text-xs text-gray-500 mt-1">{label}</div>
+                { value: projects.length, suffix: '', label: 'Projects built' },
+                { value: 10, suffix: '+', label: 'Technologies' },
+                { value: null, label: 'Learning mode' },
+              ].map((stat) => (
+                <div key={stat.label}>
+                  <div className="font-mono text-2xl font-medium tabular text-paper">
+                    {stat.value === null ? (
+                      <span className="text-accent">∞</span>
+                    ) : (
+                      <Counter value={stat.value} suffix={stat.suffix} />
+                    )}
+                  </div>
+                  <div className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-white/30">
+                    {stat.label}
+                  </div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Right card */}
-          <div className="animate-float">
-            <div className="animated-border rounded-3xl p-8 bg-[#0a0a10]">
-              <div className="mb-6 flex items-center justify-between">
-                <span className="text-xs font-mono text-gray-500 tracking-widest uppercase">Stack</span>
-                <div className="flex gap-1.5">
-                  <div className="h-2.5 w-2.5 rounded-full bg-red-500/60" />
-                  <div className="h-2.5 w-2.5 rounded-full bg-yellow-500/60" />
-                  <div className="h-2.5 w-2.5 rounded-full bg-green-500/60" />
-                </div>
-              </div>
-
-              <div className="space-y-4 font-mono text-sm">
-                {[
-                  { label: 'Frontend', value: 'React + Tailwind CSS', color: 'text-blue-400' },
-                  { label: 'Backend', value: 'ASP.NET Core Web API', color: 'text-purple-400' },
-                  { label: 'Language', value: 'JavaScript + C#', color: 'text-emerald-400' },
-                  { label: 'Database', value: 'SQL + EF Core', color: 'text-orange-400' },
-                  { label: 'Tools', value: 'Git + Postman', color: 'text-pink-400' },
-                ].map(({ label, value, color }) => (
-                  <div key={label} className="flex items-center justify-between group">
-                    <span className="text-gray-600 group-hover:text-gray-400 transition-colors">{label}:</span>
-                    <span className={`${color} font-medium`}>{value}</span>
+          <div className="relative lg:pl-4">
+            <Parallax speed={0.08} className="relative">
+              <div className="hero-card relative border border-white/10 bg-ink-900/80 p-6 backdrop-blur-md sm:p-7">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-white/35">
+                    Current stack
+                  </span>
+                  <div className="flex gap-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent/70" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-accentSoft/70" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-acid/70" />
                   </div>
-                ))}
-              </div>
+                </div>
 
-              <div className="mt-8 pt-6 border-t border-white/5">
-                <div className="text-xs font-mono text-gray-600 flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Currently interning @ SolveeTech Solutions
+                <div className="mt-7 space-y-4">
+                  {stack.map((item) => (
+                    <div
+                      key={item.label}
+                      className="group flex items-center justify-between gap-4 border-b border-white/[0.06] pb-3 last:border-0 last:pb-0"
+                    >
+                      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/30 transition-colors group-hover:text-white/50">
+                        {item.label}
+                      </span>
+                      <span className={`text-right text-[12px] ${item.tone}`}>
+                        {item.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-7 border-t border-white/10 pt-5">
+                  <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-white/40">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    Currently interning @ SolveeTech
+                  </div>
+                  <div className="mt-4 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-white/20">
+                    <span>EST. 2026</span>
+                    <span>KTM / NP</span>
+                  </div>
                 </div>
               </div>
-            </div>
+            </Parallax>
+
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-4 -left-4 -z-10 h-24 w-24 border border-accent/20"
+            />
           </div>
         </div>
 
-        {/* Scroll hint */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-fade-in anim-delay-5">
-          <span className="text-gray-600 text-xs font-mono tracking-widest">SCROLL</span>
-          <div className="h-10 w-px bg-gradient-to-b from-gray-600 to-transparent" />
+        <div className="hero-intro flex flex-wrap items-end justify-between gap-6 border-t border-white/10 py-6">
+          <button
+            type="button"
+            onClick={() => scrollTo('#about', -88)}
+            className="group flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.26em] text-white/35 transition-colors hover:text-paper"
+          >
+            <span className="relative h-9 w-5 border border-white/15">
+              <span className="absolute left-1/2 top-1.5 h-2 w-px -translate-x-1/2 bg-accent/80 transition-transform duration-500 group-hover:translate-y-2" />
+            </span>
+            Scroll to explore
+          </button>
+
+          <div className="flex items-center gap-5 font-mono text-[9px] uppercase tracking-[0.2em] text-white/30">
+            <a
+              href={contact.github}
+              target="_blank"
+              rel="noreferrer"
+              className="transition-colors hover:text-paper"
+            >
+              GitHub
+            </a>
+            <a
+              href={contact.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="transition-colors hover:text-paper"
+            >
+              LinkedIn
+            </a>
+            <a
+              href={`mailto:${contact.email}`}
+              className="hidden transition-colors hover:text-paper sm:inline"
+            >
+              Email
+            </a>
+          </div>
         </div>
       </div>
     </section>
