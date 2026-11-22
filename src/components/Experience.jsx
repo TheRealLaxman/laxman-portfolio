@@ -11,7 +11,7 @@ function buildTimeline() {
 
   return [
     {
-      period: '2025 – Sep 2026',
+      period: internship.period,
       location: 'Butwal, Nepal',
       title: internship.company,
       subtitle: internship.role,

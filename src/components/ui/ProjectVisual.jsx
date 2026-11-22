@@ -141,7 +141,7 @@ function ApiArt({ accent }) {
   );
 }
 
-function DesignArt({ accent }) {
+function DesignArt({ accent, label = 'aadarshkhanal.com.np', tag = 'Portfolio / 2026' }) {
   return (
     <div className="absolute inset-x-[6%] bottom-[-6%] top-[9%] overflow-hidden rounded-t-md border border-white/10 bg-ink-950/90 shadow-2xl shadow-black/50 backdrop-blur-sm transition-transform duration-700 group-hover:-translate-y-1">
       <div className="flex h-8 items-center gap-2 border-b border-white/10 px-3">
@@ -150,7 +150,7 @@ function DesignArt({ accent }) {
           style={{ background: accent, boxShadow: `0 0 12px ${accent}` }}
         />
         <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-white/35">
-          aadarshkhanal.com.np
+          {label}
         </span>
         <span
           className="ml-auto rounded-sm px-1.5 py-0.5 font-mono text-[7px] font-semibold uppercase tracking-[0.14em] text-ink-950"
@@ -195,7 +195,7 @@ function DesignArt({ accent }) {
           />
 
           <span className="absolute bottom-2 right-2 font-mono text-[7px] uppercase tracking-[0.18em] text-white/35">
-            Portfolio / 2026
+            {tag}
           </span>
         </div>
 
@@ -288,7 +288,12 @@ function PortfolioArt({ accent }) {
   );
 }
 
-export function ProjectVisual({ variant = 'commerce', accent = '#6ea8ff' }) {
+export function ProjectVisual({
+  variant = 'commerce',
+  accent = '#6ea8ff',
+  label,
+  tag,
+}) {
   return (
     <div
       className="relative h-full w-full overflow-hidden"
@@ -297,7 +302,7 @@ export function ProjectVisual({ variant = 'commerce', accent = '#6ea8ff' }) {
       }}
     >
       {variant === 'design' ? (
-        <DesignArt accent={accent} />
+        <DesignArt accent={accent} label={label} tag={tag} />
       ) : variant === 'api' ? (
         <ApiArt accent={accent} />
       ) : variant === 'portfolio' ? (

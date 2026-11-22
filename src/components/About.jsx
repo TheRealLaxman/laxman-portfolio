@@ -54,7 +54,7 @@ export function About() {
 
           <div className="lg:pt-2">
             <ScrollHighlight
-              text="I'm a B.Tech Ed IT student at Kathmandu University Extension (Radiant College), focused on full-stack development. Right now I'm gaining hands-on experience as a Software Development Intern at SolveeTech Solutions, working through real frontend and backend challenges."
+              text="I'm a B.Tech Ed IT student at Kathmandu University Extension (Radiant College), focused on full-stack development. I recently completed a Software Development Internship at SolveeTech Solutions, working through real frontend and backend challenges."
               className="text-lg leading-8 text-paper/80 sm:text-xl sm:leading-9"
             />
 

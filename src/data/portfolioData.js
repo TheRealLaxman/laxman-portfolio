@@ -23,6 +23,23 @@ export const projects = [
     gradient: 'from-amber-900/30 to-orange-900/20',
     accent: '#fda101',
     visual: 'design',
+    visualLabel: 'aadarshkhanal.com.np',
+    visualTag: 'Portfolio / 2026',
+    year: '2026',
+  },
+  {
+    id: 5,
+    title: 'Sathi Cafe',
+    description:
+      'Responsive website for Sathi Cafe in Butwal — masala chiya, coffee, momo, pizza and burgers, with menu, opening hours and WhatsApp ordering or table reservations.',
+    tech: ['React', 'Tailwind CSS', 'Vite', 'Responsive'],
+    github: null,
+    live: 'https://sathicafe.laxmanneupane.com.np/',
+    gradient: 'from-amber-900/30 to-orange-900/20',
+    accent: '#b5651d',
+    visual: 'design',
+    visualLabel: 'sathicafe.laxmanneupane.com.np',
+    visualTag: 'Cafe / 2026',
     year: '2026',
   },
   {
@@ -70,13 +87,13 @@ export const experience = [
   {
     company: 'SolveeTech Solutions',
     role: 'Software Development Intern',
-    period: '2025 – Present',
+    period: '2025 – Oct 2026',
     location: 'Butwal, Nepal',
     points: [
-      'Working with frontend (React) and backend (ASP.NET Core) technologies in real-world projects',
-      'Learning professional development workflows including Git branching and code reviews',
-      'Building responsive UIs and integrating with RESTful APIs',
-      'Collaborating with senior developers to improve code quality and practices',
+      'Worked with frontend (React) and backend (ASP.NET Core) technologies on real-world projects',
+      'Learned professional development workflows including Git branching and code reviews',
+      'Built responsive UIs and integrated with RESTful APIs',
+      'Collaborated with senior developers to improve code quality and practices',
     ],
   },
 ];

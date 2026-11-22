@@ -149,7 +149,7 @@ export function Hero({ ready }) {
                 I learn into interfaces and APIs that actually work.
               </p>
               <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-white/30">
-                Software Development Intern @ SolveeTech Solutions
+                Former Software Development Intern @ SolveeTech Solutions
               </p>
             </div>
 
@@ -236,8 +236,8 @@ export function Hero({ ready }) {
 
                 <div className="mt-7 border-t border-white/10 pt-5">
                   <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-white/40">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    Currently interning @ SolveeTech
+                    <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                    Interned @ SolveeTech
                   </div>
                   <div className="mt-4 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-white/20">
                     <span>EST. 2026</span>

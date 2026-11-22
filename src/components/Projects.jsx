@@ -21,7 +21,12 @@ function ProjectCard({ project, index, horizontal }) {
     >
       <div className="relative h-[clamp(13rem,28vh,19rem)] shrink-0 overflow-hidden border-b border-white/10">
         <div className="h-full w-full transition-transform duration-700 ease-editorial group-hover:scale-[1.03]">
-          <ProjectVisual variant={project.visual} accent={project.accent} />
+          <ProjectVisual
+            variant={project.visual}
+            accent={project.accent}
+            label={project.visualLabel}
+            tag={project.visualTag}
+          />
         </div>
 
         <div className="absolute left-5 top-5 border border-white/10 bg-ink-950/55 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-white/50 backdrop-blur-sm">
