@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { gsap } from '../lib/gsap';
 import { useReducedMotion } from '../lib/useReducedMotion';
 import { useScrollTo } from '../lib/scrollContext';
-import { contact, projects } from '../data/portfolioData';
+import { contact, projects, skills } from '../data/portfolioData';
 import { SplitReveal } from './motion/SplitReveal';
 import { Magnetic } from './motion/Magnetic';
 import { Parallax } from './motion/Parallax';
@@ -12,8 +12,7 @@ const stack = [
   { label: 'Frontend', value: 'React + Tailwind', tone: 'text-accent' },
   { label: 'Backend', value: 'ASP.NET Core', tone: 'text-accentSoft' },
   { label: 'Language', value: 'JavaScript + C#', tone: 'text-paper/70' },
-  { label: 'Data', value: 'SQL + EF Core', tone: 'text-paper/70' },
-  { label: 'Tools', value: 'Git + Postman', tone: 'text-acid/80' },
+  { label: 'Full-stack', value: 'MERN Stack', tone: 'text-acid/80' },
 ];
 
 export function Hero({ ready }) {
@@ -185,7 +184,7 @@ export function Hero({ ready }) {
             <div className="hero-intro mt-12 flex flex-wrap gap-x-10 gap-y-6">
               {[
                 { value: projects.length, suffix: '', label: 'Projects built' },
-                { value: 10, suffix: '+', label: 'Technologies' },
+                { value: skills.length, suffix: '', label: 'Technologies' },
                 { value: null, label: 'Learning mode' },
               ].map((stat) => (
                 <div key={stat.label}>

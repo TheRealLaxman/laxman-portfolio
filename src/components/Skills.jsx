@@ -5,13 +5,12 @@ import { skills } from '../data/portfolioData';
 import { SectionHeading } from './ui/SectionHeading';
 import { SplitReveal } from './motion/SplitReveal';
 
-const categories = ['All', 'Frontend', 'Backend', 'Database', 'Tools'];
+const categories = ['All', ...new Set(skills.map((skill) => skill.category))];
 
 const categoryTone = {
   Frontend: 'text-accent',
   Backend: 'text-accentSoft',
-  Database: 'text-[#ffb26e]',
-  Tools: 'text-acid/80',
+  'Full-stack': 'text-[#ffb26e]',
 };
 
 export function Skills() {

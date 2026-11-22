@@ -4,11 +4,7 @@ export const skills = [
   { name: 'JavaScript', level: 70, category: 'Frontend' },
   { name: 'ASP.NET Core Web API', level: 60, category: 'Backend' },
   { name: 'C#', level: 60, category: 'Backend' },
-  { name: 'Entity Framework Core', level: 55, category: 'Backend' },
-  { name: 'REST APIs', level: 70, category: 'Backend' },
-  { name: 'SQL Basics', level: 60, category: 'Database' },
-  { name: 'Git & GitHub', level: 75, category: 'Tools' },
-  { name: 'Postman', level: 70, category: 'Tools' },
+  { name: 'MERN Stack', level: 70, category: 'Full-stack' },
 ];
 
 export const projects = [
@@ -53,19 +49,6 @@ export const projects = [
     gradient: 'from-blue-900/40 to-cyan-900/20',
     accent: '#6ea8ff',
     visual: 'commerce',
-    year: '2025',
-  },
-  {
-    id: 2,
-    title: 'ASP.NET Core Web API',
-    description:
-      'CRUD API practice project built with ASP.NET Core Web API. RESTful routing, controller-based architecture, and thorough Postman testing with Entity Framework Core integration.',
-    tech: ['ASP.NET Core', 'C#', 'REST API', 'Postman', 'EF Core'],
-    github: 'https://github.com/TheRealLaxman',
-    live: null,
-    gradient: 'from-purple-900/40 to-pink-900/20',
-    accent: '#b39dff',
-    visual: 'api',
     year: '2025',
   },
   {
@@ -117,11 +100,7 @@ export const techMarquee = [
   'C#',
   'Tailwind CSS',
   'JavaScript',
-  'REST APIs',
-  'Entity Framework',
-  'SQL',
-  'Git',
-  'Postman',
+  'MERN Stack',
 ];
 
 export const mottoMarquee = [
